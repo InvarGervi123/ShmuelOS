@@ -1,0 +1,7 @@
+NAME="ShmuelOS"
+PRETTY_NAME="ShmuelOS 0.1 Aero Edition"
+VERSION="0.1 Aero Edition"
+VERSION_ID="0.1"
+VERSION_CODENAME=trixie
+ID=shmuelos
+ID_LIKE=debian

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+for file in isolinux/live.cfg isolinux/menu.cfg boot/grub/grub.cfg; do
+    [ -f "$file" ] || continue
+    sed -i -e 's/Live system/ShmuelOS 0.1 Aero Edition/g' \
+        -e 's/Live (amd64/ShmuelOS 0.1 Aero Edition (amd64/g' \
+        -e 's/Debian GNU\/Linux/ShmuelOS 0.1 Aero Edition/g' "$file"
+done

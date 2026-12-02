@@ -1,0 +1,10 @@
+/.build/
+/dist/
+*.iso
+*.img
+*.vdi
+*.log
+.env
+.env.*
+*.pem
+*.key

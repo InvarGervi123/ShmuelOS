@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+unset GTK_THEME
+case "${1:-${LC_ALL:-${LC_MESSAGES:-${LANG:-en}}}}" in
+    he*) language=he; title='הכרת המחשב ולינוקס'; switch='English'; next=en ;;
+    *) language=en; title='Computer and Linux basics'; switch='עברית'; next=he ;;
+esac
+status=0
+yad --text-info --title="$title · ShmuelOS" --width=660 --height=450 --wrap \
+    --filename="/usr/share/shmuelos/learn/$language.txt" \
+    --button="$switch:2" --button=gtk-close:0 || status=$?
+if [ "$status" -eq 2 ]; then exec "$0" "$next"; fi

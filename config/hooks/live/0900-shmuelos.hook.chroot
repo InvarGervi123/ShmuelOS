@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+printf '%s\n' 'en_US.UTF-8 UTF-8' 'he_IL.UTF-8 UTF-8' > /etc/locale.gen
+locale-gen
+update-locale LANG=en_US.UTF-8
+ln -sf ../usr/share/shmuelos/os-release /etc/os-release
+printf '%s\n' 'ShmuelOS 0.1 Aero Edition \n \l' > /etc/issue
+printf '%s\n' 'ShmuelOS 0.1 Aero Edition' > /etc/issue.net
+wallpaper=/usr/share/backgrounds/xfce/xfce-x.svg
+dpkg-divert --local --rename --add "$wallpaper"
+ln -s /usr/share/shmuelos/yam/wallpapers/aero.svg "$wallpaper"
+for entry in /usr/share/applications/*calamares*.desktop; do
+    [ -f "$entry" ] || continue
+    sed -i 's/^Name=.*/Name=Install ShmuelOS/; s/^Comment=.*/Comment=Install ShmuelOS to a drive/' "$entry"
+done
+sed -i 's/^prompt-install: false/prompt-install: true/' /etc/calamares/settings.conf
+for branding in /etc/calamares/branding/debian/branding.desc /usr/share/calamares/branding/debian/branding.desc; do
+    [ -f "$branding" ] || continue
+    sed -i -E '/^[[:space:]]*(productName|versionedName|shortVersionedName):/s/:.*/: ShmuelOS 0.1 Aero Edition/;
+        /^[[:space:]]*(shortProductName|bootloaderEntryName):/s/:.*/: ShmuelOS/;
+        /^[[:space:]]*(version|shortVersion):/s/:.*/: "0.1"/' "$branding"
+done

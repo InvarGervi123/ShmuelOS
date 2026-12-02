@@ -1,0 +1,20 @@
+Computer and Linux basics
+
+CPU and GPU
+The CPU runs instructions for your programs. The GPU draws the desktop and accelerates work like video and 3D graphics.
+
+Memory and storage
+RAM holds what running programs need right now. Its contents disappear when power is lost. An SSD or hard drive keeps your files when the computer turns off.
+
+The motherboard and network
+The motherboard connects components. Your network adapter connects the computer to a network over Ethernet or Wi-Fi.
+
+Linux and the desktop
+The Linux kernel manages hardware, memory, and processes. Debian distributes the kernel and applications as packages. Xfce provides the desktop, panels, windows, and menus you use in ShmuelOS.
+
+Try it in Terminal
+lscpu shows details about the CPU.
+free -h shows memory usage and available RAM.
+lsblk lists drives and partitions.
+uname -r shows the running kernel version.
+These commands display information without changing your files.
