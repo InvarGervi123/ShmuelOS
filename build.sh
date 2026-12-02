@@ -11,9 +11,25 @@ src=$PWD
 export LC_ALL=C TZ=UTC
 export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1764633600}
 mkdir -p .build dist
-work=$(mktemp -d "$src/.build/live.XXXXXXXX")
 exec 9>"$src/.build/build.lock"
 flock -n 9 || { echo 'Another build is active.' >&2; exit 1; }
+cache_source=${SHMUELOS_BUILD_CACHE:-}
+if [[ -n "$cache_source" ]]; then
+    [[ -d "$cache_source/bootstrap" ]] || {
+        echo "No live-build bootstrap cache found at $cache_source" >&2
+        exit 1
+    }
+    cache_source=$(realpath -- "$cache_source")
+fi
+work=$(mktemp -d "$src/.build/live.XXXXXXXX")
+if [[ -n "$cache_source" ]]; then
+    mkdir "$work/cache"
+    cp -a --reflink=auto -- "$cache_source/bootstrap" "$work/cache/"
+    for cache in "$cache_source"/packages.*; do
+        [[ -d "$cache" ]] || continue
+        cp -a --reflink=auto -- "$cache" "$work/cache/"
+    done
+fi
 printf 'Build directory: %s\n' "$work"
 cd "$work"
 lb config --ignore-system-defaults --mode debian --distribution trixie \

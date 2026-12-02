@@ -39,7 +39,7 @@ firmware-amd-graphics
 firmware-intel-graphics
 alsa-utils
 pipewire-audio
-policykit-1-gnome
+mate-polkit
 yad
 calamares-settings-debian
 grub-pc-bin
