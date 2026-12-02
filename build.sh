@@ -37,9 +37,9 @@ lb config --ignore-system-defaults --mode debian --distribution trixie \
     --uefi-secure-boot disable --debian-installer none \
     --archive-areas 'main non-free-firmware' --firmware-chroot false --firmware-binary false \
     --apt-recommends false --chroot-filesystem squashfs --chroot-squashfs-compression-type xz \
-    --memtest none --iso-application 'ShmuelOS 0.1 Aero Edition' --iso-publisher ShmuelOS \
-    --iso-volume SHMUELOS_01_AERO --bootappend-live \
-    'boot=live components quiet nopersistence systemd.gpt_auto=0 rd.systemd.gpt_auto=0 hostname=shmuelos username=yam user-fullname=ShmuelOS locales=en_US.UTF-8,he_IL.UTF-8 keyboard-layouts=us,il keyboard-options=grp:alt_shift_toggle' \
+    --memtest none --iso-application 'ShmuelOS 0.2 Aero Edition' --iso-publisher ShmuelOS \
+    --iso-volume SHMUELOS_02_AERO --bootappend-live \
+    'boot=live components quiet splash nopersistence systemd.gpt_auto=0 rd.systemd.gpt_auto=0 hostname=shmuelos username=yam user-fullname=ShmuelOS locales=en_US.UTF-8,he_IL.UTF-8 keyboard-layouts=us,il keyboard-options=grp:alt_shift_toggle' \
     --bootappend-live-failsafe \
     'boot=live components nopersistence systemd.gpt_auto=0 rd.systemd.gpt_auto=0 hostname=shmuelos username=yam locales=en_US.UTF-8,he_IL.UTF-8 keyboard-layouts=us,il keyboard-options=grp:alt_shift_toggle nomodeset'
 cp -a "$src/config/." config/
@@ -54,7 +54,7 @@ tar -xf theme.tar.gz -C "$theme_dir" --strip-components=1 \
 lb build
 iso=live-image-amd64.hybrid.iso
 bash "$src/verify-iso.sh" "$iso"
-name=ShmuelOS-0.1-Aero-amd64.iso
+name=ShmuelOS-0.2-Aero-amd64.iso
 install -m 0644 "$iso" "$src/dist/$name"
 cd "$src/dist"
 sha256sum "$name" > "$name.sha256"

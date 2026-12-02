@@ -1,0 +1,33 @@
+[Plymouth Theme]
+Name=ShmuelOS Yam Aero
+Description=Yam-branded boot and shutdown animation
+ModuleName=two-step
+
+[two-step]
+ImageDir=/usr/share/plymouth/themes/shmuelos-yam
+Font=DejaVu Sans 11
+TitleFont=DejaVu Sans 14
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.81
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.68
+HorizontalAlignment=.5
+VerticalAlignment=.63
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.16
+Transition=none
+BackgroundStartColor=0x091331
+BackgroundEndColor=0x164f6f
+MessageBelowAnimation=true
+
+[boot-up]
+Title=Starting ShmuelOS
+UseEndAnimation=false
+
+[shutdown]
+Title=Shutting down ShmuelOS
+UseEndAnimation=false
+
+[reboot]
+Title=Restarting ShmuelOS
+UseEndAnimation=false

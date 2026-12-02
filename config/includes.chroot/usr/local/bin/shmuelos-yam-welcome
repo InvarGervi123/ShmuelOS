@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+case "${LC_ALL:-${LC_MESSAGES:-${LANG:-en}}}" in
+    he*) title='ברוכים הבאים ל-ShmuelOS'; message='מהדורת Aero 0.2 מוכנה לשימוש.' ;;
+    *) title='Welcome to ShmuelOS'; message='Aero Edition 0.2 is ready.' ;;
+esac
+exec notify-send --app-name=ShmuelOS --expire-time=5000 \
+    --icon=/usr/share/shmuelos/yam/icons/yam.png "$title" "$message"

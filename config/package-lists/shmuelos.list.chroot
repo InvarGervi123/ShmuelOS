@@ -24,6 +24,9 @@ xfdesktop4
 xfce4-whiskermenu-plugin
 xfce4-terminal
 xfce4-notifyd
+libnotify-bin
+plymouth
+plymouth-themes
 thunar
 mousepad
 ristretto

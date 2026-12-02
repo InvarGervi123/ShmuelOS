@@ -1,0 +1,15 @@
+#XfceNotifyWindow {
+    background-image: linear-gradient(to bottom, #214a72, #091b35);
+    border: 1px solid #79c5ef;
+    border-radius: 8px;
+    color: #f6fbff;
+}
+#XfceNotifyWindow label {
+    color: #f6fbff;
+}
+#XfceNotifyWindow #summary {
+    font-weight: bold;
+}
+#XfceNotifyWindow button {
+    color: #102747;
+}

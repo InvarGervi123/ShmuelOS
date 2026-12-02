@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ShmuelOS welcome
+Name[he]=ברוכים הבאים ל-ShmuelOS
+Exec=/usr/local/bin/shmuelos-yam-welcome
+OnlyShowIn=XFCE;
+NoDisplay=true

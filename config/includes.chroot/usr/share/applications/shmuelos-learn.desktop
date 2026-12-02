@@ -5,6 +5,6 @@ Name[he]=הכרת המחשב ולינוקס
 Comment=Learn what is inside a computer and how Linux uses it
 Comment[he]=למדו על רכיבי המחשב ואיך לינוקס משתמשת בהם
 Exec=shmuelos-learn
-Icon=help-browser
+Icon=/usr/share/shmuelos/yam/icons/yam.png
 Terminal=false
 Categories=Education;ComputerScience;

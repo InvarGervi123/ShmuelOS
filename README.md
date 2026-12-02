@@ -1,4 +1,4 @@
-# ShmuelOS 0.1 Aero Edition
+# ShmuelOS 0.2 Aero Edition
 
 Debian 13 (Trixie) live desktop for AMD64 with X11, Xfce, and an Aero-inspired theme. The menu includes Computer and Linux Basics in English and Hebrew. Use Alt+Shift to switch between US and Hebrew keyboard layouts.
 
@@ -7,7 +7,7 @@ Debian 13 (Trixie) live desktop for AMD64 with X11, Xfce, and an Aero-inspired t
 On a Debian 13 AMD64 machine with at least 15 GiB free, run:
 
 ```sh
-sudo apt-get install live-build curl ca-certificates xorriso squashfs-tools apt-utils
+sudo apt-get install live-build curl ca-certificates xorriso squashfs-tools apt-utils initramfs-tools-core
 sudo bash build.sh
 ```
 
@@ -20,10 +20,16 @@ The script creates a fresh working directory under `.build/` and puts the ISO an
 - In a live boot, check internal disk mounts with `lsblk` and swap with `swapon --show`. Verify the disposable disk hash before and after the live session. Live boot disables persistence and GPT automount, and Thunar volume management is disabled.
 - Launch **Install ShmuelOS** manually, install to a disposable VM disk, eject the ISO, and verify the installed system boots.
 - Boot a USB written from the hybrid ISO, or exercise the hybrid boot path in an emulator. Secure Boot is disabled for this image.
-- Publish the tested ISO and matching checksum with a GitHub release tagged `v0.1`. GitHub provides source archives from the tag.
+- Publish the tested ISO and matching checksum with a GitHub release tagged `v0.2`. GitHub provides source archives from the tag.
 
 ISO target is under 1.5 GB. Validation rejects images at or above 2 GiB. GitHub Actions builds and checks the image structure, including BIOS and UEFI entries, hybrid metadata, and XZ SquashFS compression.
 
 ## Assets
 
-Yam asset placeholders are under `config/includes.chroot/usr/share/shmuelos/yam/`. The desktop theme is based on [B00merang Windows 7, GPL-3.0](https://github.com/B00merang-Project/Windows-7/tree/943b5307b349d3526068be0fa32f7549ee37ab45). Its license travels with the redistributed theme files.
+Yam artwork is bundled under `config/includes.chroot/usr/share/shmuelos/yam/`. The desktop theme is based on [B00merang Windows 7, GPL-3.0](https://github.com/B00merang-Project/Windows-7/tree/943b5307b349d3526068be0fa32f7549ee37ab45). Its license travels with the redistributed theme files.
+
+Yam Aero and Yam Evening are available in Xfce Desktop Settings. The LightDM greeter uses a separate Yam portrait. The Whisker menu uses the Yam badge, and Xfce notifications use an Aero theme with a Yam welcome message once per session. Plymouth uses the Yam artwork and animated loading dots during boot and shutdown. The failsafe boot entry retains console output for troubleshooting.
+
+The artwork is generated from the supplied Yam archive with Pillow. To regenerate it, run `python tools/prepare-yam-art.py /path/to/yam_dead.zip /path/to/regular-sans-font.ttf`. The ISO build uses the committed artwork and has no Pillow dependency.
+
+For visual release validation, check both boot menus, the Plymouth animation on startup and shutdown, the LightDM greeter (log out or use the live boot parameter `noautologin`), the Yam menu, both wallpapers, and the welcome notification. Also run the live, language, installation, and size checks above.
