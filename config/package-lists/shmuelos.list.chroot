@@ -1,6 +1,7 @@
 live-boot
 live-config
 live-config-systemd
+user-setup
 systemd-sysv
 sudo
 locales
@@ -12,6 +13,7 @@ xserver-xorg-video-vesa
 libgl1-mesa-dri
 lightdm
 lightdm-gtk-greeter
+librsvg2-common
 dbus-x11
 xfce4-session
 xfce4-panel

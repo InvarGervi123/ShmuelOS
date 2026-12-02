@@ -14,4 +14,6 @@ trap 'rm -rf -- "$tmp"' EXIT
 xorriso -osirrox on -indev "$iso" -extract /live/filesystem.squashfs "$tmp/root.squashfs"
 unsquashfs -s "$tmp/root.squashfs" | grep -x 'Compression xz'
 unsquashfs -cat "$tmp/root.squashfs" usr/share/shmuelos/os-release | grep -x 'ID=shmuelos'
+# live-config skips account creation when this optional helper is absent.
+unsquashfs -cat "$tmp/root.squashfs" usr/lib/user-setup/user-setup-apply >/dev/null
 echo 'ISO structure checks passed.'
