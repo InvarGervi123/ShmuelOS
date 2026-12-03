@@ -1,6 +1,31 @@
-# ShmuelOS 0.2 Aero Edition
+# ShmuelOS 0.2 Yam Edition
 
 Debian 13 (Trixie) live desktop for AMD64 with X11, Xfce, and an Aero-inspired theme. The menu includes Computer and Linux Basics in English and Hebrew. Use Alt+Shift to switch between US and Hebrew keyboard layouts.
+
+![ShmuelOS Xfce desktop with Yam Aero wallpaper and Yam menu button](docs/screenshots/xfce.png)
+
+<details>
+<summary>VirtualBox screenshots</summary>
+
+| Boot menus | |
+| --- | --- |
+| ![BIOS boot menu with Yam](docs/screenshots/bios.png) | ![UEFI GRUB boot menu with Yam](docs/screenshots/uefi.png) |
+
+| Startup and shutdown | |
+| --- | --- |
+| ![Yam Plymouth startup splash with animated loading dots](docs/screenshots/plymouth-startup.png) | ![Yam Plymouth shutdown splash](docs/screenshots/plymouth-shutdown.png) |
+
+| Login and application menu | |
+| --- | --- |
+| ![LightDM login screen with Yam background and avatar](docs/screenshots/lightdm.png) | ![Xfce Whisker menu and Yam panel button](docs/screenshots/menu.png) |
+
+| Notifications and alternative wallpaper | |
+| --- | --- |
+| ![Yam welcome notification and Aero notification styling](docs/screenshots/notification.png) | ![Yam Evening wallpaper](docs/screenshots/evening.png) |
+
+</details>
+
+The release ISO is 800 MiB (838,860,800 bytes). VirtualBox BIOS and UEFI both reached Xfce and logged in as the live user. In the BIOS test, the 2 GiB VM used 470 MiB (493 MB) at idle, calculated from `MemTotal - MemAvailable` before opening the reporting terminal.
 
 ## Build
 
@@ -17,7 +42,7 @@ The script creates a fresh working directory under `.build/` and puts the ISO an
 
 - Boot the ISO in fresh BIOS and UEFI VMs with a disposable internal disk. Check the Xfce desktop, network, file manager, English and Hebrew lessons, and layout switching.
 - Let the desktop settle for two minutes with no apps open. Calculate idle memory from `MemTotal - MemAvailable` in `/proc/meminfo` and record the result against the 300–500 MB target.
-- In a live boot, check internal disk mounts with `lsblk` and swap with `swapon --show`. Verify the disposable disk hash before and after the live session. Live boot disables persistence and GPT automount, and Thunar volume management is disabled.
+- In a live boot, check internal disk mounts with `lsblk` and swap with `cat /proc/swaps`. Verify the disposable disk hash before and after the live session. Live boot disables persistence and GPT automount, and Thunar volume management is disabled.
 - Launch **Install ShmuelOS** manually, install to a disposable VM disk, eject the ISO, and verify the installed system boots.
 - Boot a USB written from the hybrid ISO, or exercise the hybrid boot path in an emulator. Secure Boot is disabled for this image.
 - Publish the tested ISO and matching checksum with a GitHub release tagged `v0.2`. GitHub provides source archives from the tag.
