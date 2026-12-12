@@ -76,3 +76,18 @@ Open **Yam Sound Settings** to enable or disable automatic cues, set their volum
 - A VM without a battery, charger, or suspend support cannot validate those events end to end. Test them on a machine that exposes the corresponding devices.
 
 The Hebrew filename, event ID, original MP3 SHA-256, and normalization gain are recorded in `config/includes.chroot/usr/share/shmuelos/yam/sounds/events.json`. The original ZIP stays intact. To regenerate the bundled mono Ogg Vorbis assets, run `python tools/prepare-sounds.py "/path/to/SHMUEL OS SFX.zip" /path/to/ffmpeg`.
+
+### v0.3 sound event coverage
+
+| Trigger | Events | Validation |
+| --- | --- | --- |
+| First graphical sign-in after boot and subsequent sign-ins | Startup, sign-in | Event routing checked on a session bus. |
+| NetworkManager and virtual USB hotplug | Network connected/disconnected, USB connected/removed | Live VirtualBox tests captured non-silent output on link changes and on both USB transitions. |
+| Desktop notifications | Normal and critical notifications | Live tests captured both cues. The suppress-sound hint produced silence. |
+| Xfce screensaver and logind | Lock/unlock, external suspend and resume | The VM suspended, resumed into the lock screen, and unlocked. The sound capture did not isolate the resume or screen-lock cues. |
+| UPower | Low and critical battery, charger connected/disconnected | No battery or AC transition was available in the test VM. |
+| Yam Power Menu | Sign-out, sleep, restart, shutdown | Each menu route produced audio and dispatched the intended command to a test stub. Live sign-out, sign-in, suspend/resume, restart, and shutdown also completed in VirtualBox. |
+| Empty Trash with Yam | Empty Trash | The recording passed playback testing. The explicit delete action was not exercised. |
+| Explicit `shmuelos-sound play EVENT` integration | Action success, application crash, software installation complete, ShmuelOS installation complete, download complete | All cues passed preview playback. Each requires a caller that knows the action's outcome. |
+
+The 0.3 candidate booted to Xfce in VirtualBox BIOS and UEFI modes. All 25 previews produced non-silent PCM on the virtual PipeWire output. The built ISO was 842,006,528 bytes (803 MiB). With 2 GiB assigned, the desktop used about 509 MB at idle in BIOS and 491 MB in UEFI, computed from `MemTotal - MemAvailable` before running the audio tests. A later BIOS spot check with a terminal open reported 487 MB. The measured range of 487–509 MB was accepted for this release. BIOS and UEFI were tested in VirtualBox. Physical USB boot and installation to disk were not exercised.
