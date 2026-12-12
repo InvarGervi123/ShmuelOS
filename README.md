@@ -1,11 +1,11 @@
-# ShmuelOS 0.2 Yam Edition
+# ShmuelOS 0.3 Sound Edition
 
 Debian 13 (Trixie) live desktop for AMD64 with X11, Xfce, and an Aero-inspired theme. The menu includes Computer and Linux Basics in English and Hebrew. Use Alt+Shift to switch between US and Hebrew keyboard layouts.
 
 ![ShmuelOS Xfce desktop with Yam Aero wallpaper and Yam menu button](docs/screenshots/xfce.png)
 
 <details>
-<summary>VirtualBox screenshots</summary>
+<summary>VirtualBox screenshots from v0.2</summary>
 
 | Boot menus | |
 | --- | --- |
@@ -25,7 +25,7 @@ Debian 13 (Trixie) live desktop for AMD64 with X11, Xfce, and an Aero-inspired t
 
 </details>
 
-The release ISO is 800 MiB (838,860,800 bytes). VirtualBox BIOS and UEFI both reached Xfce and logged in as the live user. In the BIOS test, the 2 GiB VM used 470 MiB (493 MB) at idle, calculated from `MemTotal - MemAvailable` before opening the reporting terminal.
+The v0.2 release ISO is 800 MiB (838,860,800 bytes). VirtualBox BIOS and UEFI both reached Xfce and logged in as the live user. In the BIOS test, the 2 GiB VM used 470 MiB (493 MB) at idle, calculated from `MemTotal - MemAvailable` before opening the reporting terminal.
 
 ## Build
 
@@ -41,11 +41,11 @@ The script creates a fresh working directory under `.build/` and puts the ISO an
 ## Release checks
 
 - Boot the ISO in fresh BIOS and UEFI VMs with a disposable internal disk. Check the Xfce desktop, network, file manager, English and Hebrew lessons, and layout switching.
-- Let the desktop settle for two minutes with no apps open. Calculate idle memory from `MemTotal - MemAvailable` in `/proc/meminfo` and record the result against the 300–500 MB target.
+- Let the desktop settle for two minutes with no apps open. Calculate idle memory from `MemTotal - MemAvailable` in `/proc/meminfo` and confirm it is below 500 MB.
 - In a live boot, check internal disk mounts with `lsblk` and swap with `cat /proc/swaps`. Verify the disposable disk hash before and after the live session. Live boot disables persistence and GPT automount, and Thunar volume management is disabled.
 - Launch **Install ShmuelOS** manually, install to a disposable VM disk, eject the ISO, and verify the installed system boots.
 - Boot a USB written from the hybrid ISO, or exercise the hybrid boot path in an emulator. Secure Boot is disabled for this image.
-- Publish the tested ISO and matching checksum with a GitHub release tagged `v0.2`. GitHub provides source archives from the tag.
+- Publish the tested ISO and matching checksum with a GitHub release tagged `v0.3`. GitHub provides source archives from the tag.
 
 ISO target is under 1.5 GB. Validation rejects images at or above 2 GiB. GitHub Actions builds and checks the image structure, including BIOS and UEFI entries, hybrid metadata, and XZ SquashFS compression.
 
@@ -58,3 +58,21 @@ Yam Aero and Yam Evening are available in Xfce Desktop Settings. The LightDM gre
 The artwork is generated from the supplied Yam archive with Pillow. To regenerate it, run `python tools/prepare-yam-art.py /path/to/yam_dead.zip /path/to/regular-sans-font.ttf`. The ISO build uses the committed artwork and has no Pillow dependency.
 
 For visual release validation, check both boot menus, the Plymouth animation on startup and shutdown, the LightDM greeter (log out or use the live boot parameter `noautologin`), the Yam menu, both wallpapers, and the welcome notification. Also run the live, language, installation, and size checks above.
+
+## VirtualBox display troubleshooting
+
+If VMSVGA prints `vmwgfx` errors about an unsupported hypervisor, shut down the VM and set **Display → Graphics Controller** to **VBoxVGA** with 3D acceleration off. VMSVGA emulates a VMware adapter. Linux 6.12 binds it to `vmwgfx`, whose x86 support check expects a VMware hypervisor. [Oracle VirtualBox graphics controllers](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html#settings-display) · [Linux 6.12 driver source](https://github.com/torvalds/linux/blob/v6.12/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c)
+
+On VirtualBox 7.2.22, VBoxVGA booted the v0.2 live image in BIOS and UEFI mode with Linux's `vboxvideo` driver. Xfce supported a manual switch to 1280×800 in UEFI mode. VBoxVGA provides 2D graphics. Use this setting for the VM itself.
+
+## Yam sound effects
+
+Open **Yam Sound Settings** to enable or disable automatic cues, set their volume, or preview any of the 25 recordings. The playback lock prevents Yam cues and previews from overlapping. Events are deduplicated, notification cues share a five-second cooldown, and replacement notifications are silent.
+
+- Startup plays at the first graphical sign-in after boot. Sign-in has its own cue.
+- Use **Yam Power Menu** for audible sign-out, suspend, restart, and shutdown. Resume, USB attach/detach, NetworkManager link state, UPower battery and charger changes, and Xfce screensaver activation/deactivation use system or desktop events. External suspend can freeze audio before its cue finishes.
+- **Empty Trash with Yam** confirms deletion before emptying Trash and plays the cue on success.
+- Programs can call `shmuelos-sound play EVENT` when they know an action succeeded, an application crashed, an installation completed, or a download finished. There is no system-wide detector for those events or for completion of Calamares. Their recordings remain available for preview.
+- A VM without a battery, charger, or suspend support cannot validate those events end to end. Test them on a machine that exposes the corresponding devices.
+
+The Hebrew filename, event ID, original MP3 SHA-256, and normalization gain are recorded in `config/includes.chroot/usr/share/shmuelos/yam/sounds/events.json`. The original ZIP stays intact. To regenerate the bundled mono Ogg Vorbis assets, run `python tools/prepare-sounds.py "/path/to/SHMUEL OS SFX.zip" /path/to/ffmpeg`.

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Yam Sound Settings
+Name[he]=הגדרות צלילים של ים
+Exec=shmuelos-sound settings
+Icon=preferences-desktop-sound
+Terminal=false
+Categories=Settings;DesktopSettings;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Yam Power Menu
+Name[he]=תפריט כיבוי של ים
+Exec=shmuelos-sound power
+Icon=system-shutdown
+Terminal=false
+Categories=System;

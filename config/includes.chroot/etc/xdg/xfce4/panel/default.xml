@@ -28,6 +28,7 @@
     <property name="plugin-1" type="string" value="whiskermenu">
       <property name="button-icon" type="string" value="/usr/share/shmuelos/yam/icons/yam.png"/>
       <property name="button-title" type="string" value="Yam"/>
+      <property name="command-logout" type="string" value="shmuelos-sound power"/>
       <property name="show-button-icon" type="bool" value="true"/>
       <property name="show-button-title" type="bool" value="true"/>
     </property>

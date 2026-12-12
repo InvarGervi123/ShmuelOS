@@ -1,0 +1,152 @@
+{
+  "app-crash": {
+    "gain_db": -4.4,
+    "label": "Application crash",
+    "original": "קריסת תוכנה.MP3",
+    "source_sha256": "c307aec23e720d3810595778e499e3a2bb16c76aee457a5a7199a9336459ebd6"
+  },
+  "battery-critical": {
+    "gain_db": -7.0,
+    "label": "Battery critical",
+    "original": "סוללה קריטית.MP3",
+    "source_sha256": "a7be1e78d50fbc478cdcaa1d972b5ea3057fc6147bdd9ec41b5c4e8ea1b456bc"
+  },
+  "battery-low": {
+    "gain_db": -5.3,
+    "label": "Battery low",
+    "original": "סוללה חלשה.MP3",
+    "source_sha256": "27f60b9decb4fc08106dceec3826f39bb1623f0cf6bd80f38d5473a25ab15284"
+  },
+  "download-complete": {
+    "gain_db": -8.0,
+    "label": "Download complete",
+    "original": "סיום הורדת קובץ.mp3",
+    "source_sha256": "17a914444963ce49226f3e6af2b54209c6bc56eef2102ae1a8db7e4a9f5e1675"
+  },
+  "install-complete": {
+    "gain_db": -0.8,
+    "label": "Application installation complete",
+    "original": "סיום התקנת תוכנה.MP3",
+    "source_sha256": "259ecf1d7b525cf3ca415ee5626f6ca0b55cd272566fd8d586495668134d3490"
+  },
+  "lock": {
+    "gain_db": -11.1,
+    "label": "Screen locked",
+    "original": "נעילת מסך.MP3",
+    "source_sha256": "e5fa6375f5bc830a615f31639bfcb55862cf6930ca1f15cf6b2534964c0a8351"
+  },
+  "login": {
+    "gain_db": -3.0,
+    "label": "Sign in",
+    "original": "כניסה למשתמש.MP3",
+    "source_sha256": "a45b672bca6f53554299708a99e81b3f983ff213b69463dfc46111c9bec6ad41"
+  },
+  "logout": {
+    "gain_db": -2.6,
+    "label": "Sign out",
+    "original": "יציאה ממשתמש.mp3",
+    "source_sha256": "e5008670f63d35ce307f07e5e0af3bb04ded6600499b8f9bb233a3f5f0152bd9"
+  },
+  "network-offline": {
+    "gain_db": -0.9,
+    "label": "Network disconnected",
+    "original": "ניתוק מהאינטרנט.MP3",
+    "source_sha256": "0651e3c61e9567d5c21b7d02156a661074b1b4cfc0bf8f8d4808f23042dad7c6"
+  },
+  "network-online": {
+    "gain_db": 0.1,
+    "label": "Network connected",
+    "original": "חיבור לאינטרנט.MP3",
+    "source_sha256": "25e17dc6154163813d7716eba967ec9459f6524c8b5a07c6ba0662e4eb97d54f"
+  },
+  "notification": {
+    "gain_db": -2.9,
+    "label": "Notification",
+    "original": "התראה רגילה.MP3",
+    "source_sha256": "94aef4dd39aaf511c7442be5abac02f9f9b6bb73903497ea121fd181fca75fb5"
+  },
+  "os-install-complete": {
+    "gain_db": -6.9,
+    "label": "ShmuelOS installation complete",
+    "original": "סיום התקנת SHMUELOS.MP3",
+    "source_sha256": "902ea1548e10a564081101f284cc0f0a4c34123e9cabc44b44af11bb9dfdb816"
+  },
+  "power-connected": {
+    "gain_db": -3.6,
+    "label": "Charger connected",
+    "original": "חיבור מטען.MP3",
+    "source_sha256": "a100a03610b521eab340c8b192697d454c5c2a8974599a0e37e058167acbc7e4"
+  },
+  "power-disconnected": {
+    "gain_db": -6.0,
+    "label": "Charger disconnected",
+    "original": "ניתוק מטען.MP3",
+    "source_sha256": "f05d2a573a80b4e5410dbc010d303b12448972b01e0a723f8c47b7ab704ec899"
+  },
+  "reboot": {
+    "gain_db": -4.4,
+    "label": "Restart",
+    "original": "הפעלה מחדש.MP3",
+    "source_sha256": "981872e652fa80da372df86d42b3eb4834e31c3e07324c72bf4940621605ce34"
+  },
+  "resume": {
+    "gain_db": -0.5,
+    "label": "Wake from sleep",
+    "original": "התעוררות ממצב שינה.MP3",
+    "source_sha256": "75f6d7edcf80769b0e22d5c453245f0e9e3077ef9df09b00abcd7c2099c24658"
+  },
+  "shutdown": {
+    "gain_db": -5.6,
+    "label": "Shut down",
+    "original": "כיבוי מחשב.MP3",
+    "source_sha256": "a293e8f08eb19573dfec620997856a311dcaa878f0f513fbb0bd5c0fd9d420c8"
+  },
+  "sleep": {
+    "gain_db": -8.9,
+    "label": "Enter sleep",
+    "original": "כניסה למצב שינה.MP3",
+    "source_sha256": "5816b0f2fded7ba92cbfbd8bbd4dbacf4dbf105f5f71c13593d668a3a5838c80"
+  },
+  "startup": {
+    "gain_db": -8.4,
+    "label": "Computer startup",
+    "original": "הפעלת מחשב.MP3",
+    "source_sha256": "a6b9872e5786300c6720ea841ae926893ed74c85f08f6069fc8cb5ee58250f96"
+  },
+  "success": {
+    "gain_db": -8.4,
+    "label": "Action successful",
+    "original": "פעולה שהסתיימה בהצלחה.MP3",
+    "source_sha256": "5e978d6c514055fe5aeb72e04fa95375d7a44040f1c32f8b4577a1db2af152e5"
+  },
+  "trash-empty": {
+    "gain_db": -3.2,
+    "label": "Trash emptied",
+    "original": "ריקון סל מחזור.MP3",
+    "source_sha256": "64d569aa1a6b7c5a5860fa7a6eecc3492e8760d3dff06e28c59516639ff7f018"
+  },
+  "unlock": {
+    "gain_db": -5.0,
+    "label": "Screen unlocked",
+    "original": "ביטול נעילת מסך.MP3",
+    "source_sha256": "b62f787da4e4127ddbbed0b0ddf4ffece51dd73862afa90858d1b0de11cef0f5"
+  },
+  "usb-added": {
+    "gain_db": -2.8,
+    "label": "USB connected",
+    "original": "חיבור USB.MP3",
+    "source_sha256": "1af2c74551498fbd9b8bf9a75bf5411f74e186ab88e9b50f3194fec18e04c2c3"
+  },
+  "usb-removed": {
+    "gain_db": -6.4,
+    "label": "USB removed",
+    "original": "ניתוק USB.MP3",
+    "source_sha256": "7b72acb0558ab246941545ad60b6f42b0f991452e8279a2650560001de674715"
+  },
+  "warning": {
+    "gain_db": -8.3,
+    "label": "Warning",
+    "original": "הודעת אזהרה.MP3",
+    "source_sha256": "95613c6e2867a026b46f8ec6f377ea1047b0743356c3753466ce66a07ef46c7d"
+  }
+}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Empty Trash with Yam
+Name[he]=ריקון סל מחזור עם ים
+Exec=shmuelos-sound trash
+Icon=user-trash
+Terminal=false
+Categories=Utility;

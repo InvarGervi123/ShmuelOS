@@ -1,0 +1,136 @@
+#!/usr/bin/python3
+"""Play Yam sound cues and present the Xfce sound controls."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+SOUNDS = Path("/usr/share/shmuelos/yam/sounds")
+EVENTS = json.loads((SOUNDS / "events.json").read_text(encoding="utf-8"))
+CONFIG = Path(os.getenv("XDG_CONFIG_HOME", Path.home() / ".config")) / "shmuelos/sounds.json"
+RUNTIME = Path(os.environ["XDG_RUNTIME_DIR"])
+
+
+def config():
+    try:
+        data = json.loads(CONFIG.read_text())
+        return bool(data["enabled"]), max(0, min(100, int(data["volume"])))
+    except (OSError, ValueError, TypeError, KeyError):
+        return True, 65
+
+
+def play(event, preview=None, wait=False):
+    if event not in EVENTS:
+        return 2
+    enabled, volume = config()
+    if preview is not None:
+        volume = preview
+    elif not enabled:
+        return 0
+    if not volume:
+        return 0
+    with (RUNTIME / "shmuelos-sound.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+        except BlockingIOError:
+            return 0
+        try:
+            return subprocess.run(
+                ["pw-play", "--volume", str(volume / 100), str(SOUNDS / f"{event}.ogg")],
+                timeout=8, check=False).returncode
+        except (OSError, subprocess.TimeoutExpired) as error:
+            print(error, file=sys.stderr)
+            return 1
+
+
+def settings():
+    import gi
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import Gtk
+    enabled, volume = config()
+    dialog = Gtk.Dialog(title="Yam Sound Settings")
+    dialog.add_buttons("_Preview", 1, "_Cancel", Gtk.ResponseType.CANCEL,
+                       "_Save", Gtk.ResponseType.OK)
+    box = dialog.get_content_area()
+    box.set_border_width(14)
+    box.set_spacing(10)
+    toggle = Gtk.CheckButton(label="Enable system sounds")
+    toggle.set_active(enabled)
+    box.pack_start(toggle, False, False, 0)
+    box.pack_start(Gtk.Label(label="Sound effects volume"), False, False, 0)
+    slider = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0, 100, 1)
+    slider.set_size_request(300, -1)
+    slider.set_digits(0)
+    slider.set_value(volume)
+    box.pack_start(slider, False, False, 0)
+    events = Gtk.ComboBoxText()
+    for event, entry in sorted(EVENTS.items(), key=lambda item: item[1]["label"]):
+        events.append(event, entry["label"])
+    events.set_active_id("notification")
+    box.pack_start(events, False, False, 0)
+    dialog.show_all()
+    while True:
+        response = dialog.run()
+        if response != 1:
+            break
+        subprocess.Popen([sys.argv[0], "preview", events.get_active_id(),
+                          str(int(slider.get_value()))])
+    if response == Gtk.ResponseType.OK:
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", dir=CONFIG.parent, delete=False) as output:
+            json.dump({"enabled": toggle.get_active(), "volume": int(slider.get_value())}, output)
+        os.replace(output.name, CONFIG)
+    dialog.destroy()
+
+
+def power():
+    choices = {"Sign out": ("logout", ["xfce4-session-logout", "--logout"]),
+               "Sleep": ("sleep", ["systemctl", "suspend"]),
+               "Restart": ("reboot", ["xfce4-session-logout", "--reboot"]),
+               "Shut down": ("shutdown", ["xfce4-session-logout", "--halt"])}
+    result = subprocess.run(["yad", "--list", "--title=Yam Power Menu", "--column=Action",
+                             "--separator=", "--width=300", "--height=260", *choices],
+                            capture_output=True, text=True, check=False)
+    if result.returncode or result.stdout.strip() not in choices:
+        return 0
+    event, command = choices[result.stdout.strip()]
+    play(event, wait=True)
+    (RUNTIME / "shmuelos-power-cue").write_text(f"{event} {time.monotonic()}")
+    return subprocess.run(command, check=False).returncode
+
+
+def trash():
+    confirm = subprocess.run(["yad", "--question", "--title=Empty Trash",
+                              "--text=Permanently delete the files in your Trash?"], check=False)
+    if confirm.returncode:
+        return 0
+    result = subprocess.run(["gio", "trash", "--empty"], check=False)
+    if result.returncode == 0:
+        play("trash-empty")
+    return result.returncode
+
+
+def watch():
+    sys.path.insert(0, "/usr/local/lib/shmuelos")
+    from sound_watch import run
+    with (RUNTIME / "shmuelos-sound-service.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return 0
+        return run(RUNTIME, CONFIG.parent, config)
+
+
+if __name__ == "__main__":
+    command, *args = sys.argv[1:] or ["settings"]
+    if command == "play" and len(args) == 1:
+        sys.exit(play(args[0]))
+    if command == "preview" and len(args) == 2 and args[1].isdigit():
+        sys.exit(play(args[0], preview=min(100, int(args[1]))))
+    if command in ("watch", "settings", "power", "trash") and not args:
+        sys.exit(globals()[command]())
+    sys.exit(2)

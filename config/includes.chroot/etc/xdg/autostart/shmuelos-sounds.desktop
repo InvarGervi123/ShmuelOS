@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=ShmuelOS Sound Events
+Exec=shmuelos-sound watch
+OnlyShowIn=XFCE;
+NoDisplay=true

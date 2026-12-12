@@ -61,7 +61,7 @@ def wallpaper(photo, path, font, evening=False, login=False):
     image.paste(badge, (1188, 236 if not login else 284), badge)
     draw = ImageDraw.Draw(image)
     draw.text((1030, 778), "ShmuelOS", font=ImageFont.truetype(font, 72), fill="#ffffff")
-    draw.text((1034, 871), "0.2 Aero Edition", font=ImageFont.truetype(font, 33), fill="#b4e7fa")
+    draw.text((1034, 871), "0.3 Sound Edition", font=ImageFont.truetype(font, 33), fill="#b4e7fa")
     save(image, path)
 
 
@@ -73,7 +73,7 @@ def boot_menu(photo, font, width, height, path):
     draw = ImageDraw.Draw(image)
     draw.text((width * .32, height * .155), "ShmuelOS", font=ImageFont.truetype(font, width // 15),
               fill="#ffffff")
-    draw.text((width * .325, height * .29), "0.2 Aero Edition", font=ImageFont.truetype(font, width // 31),
+    draw.text((width * .325, height * .29), "0.3 Sound Edition", font=ImageFont.truetype(font, width // 31),
               fill="#b4e7fa")
     save(image.quantize(colors=224), path)
 
@@ -110,7 +110,7 @@ def main():
     seal.paste(badge, (74, 8), badge)
     draw = ImageDraw.Draw(seal)
     draw.text((165, 223), "ShmuelOS", anchor="mm", font=ImageFont.truetype(args.font, 40), fill="#ffffff")
-    draw.text((165, 266), "0.2 Aero Edition", anchor="mm", font=ImageFont.truetype(args.font, 20),
+    draw.text((165, 266), "0.3 Sound Edition", anchor="mm", font=ImageFont.truetype(args.font, 20),
               fill="#b4e7fa")
     save(seal, PLYMOUTH / "watermark.png")
     for index in range(1, 31):

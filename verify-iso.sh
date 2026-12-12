@@ -19,7 +19,7 @@ xorriso -osirrox on -indev "$iso" \
 unsquashfs -s "$tmp/root.squashfs" | grep -x 'Compression xz'
 release=$(unsquashfs -cat "$tmp/root.squashfs" usr/share/shmuelos/os-release)
 grep -x 'ID=shmuelos' <<< "$release"
-grep -x 'VERSION_ID="0.2"' <<< "$release"
+grep -x 'VERSION_ID="0.3"' <<< "$release"
 # live-config skips account creation when this optional helper is absent.
 unsquashfs -cat "$tmp/root.squashfs" usr/lib/user-setup/user-setup-apply >/dev/null
 for asset in wallpapers/yam-aero.jpg wallpapers/yam-evening.jpg wallpapers/yam-login.jpg icons/yam.png; do
@@ -29,4 +29,7 @@ lsinitramfs "$tmp/initrd.img" > "$tmp/initrd-files"
 for asset in shmuelos-yam.plymouth watermark.png throbber-0001.png throbber-0030.png; do
     grep -Fx "usr/share/plymouth/themes/shmuelos-yam/$asset" "$tmp/initrd-files"
 done
-echo 'ISO structure and Yam branding checks passed.'
+sounds=$(unsquashfs -ls "$tmp/root.squashfs" usr/share/shmuelos/yam/sounds)
+count=$(grep -c '\.ogg$' <<< "$sounds")
+[[ "$count" -eq 25 ]]
+echo 'ISO structure, Yam branding and sound assets checks passed.'
